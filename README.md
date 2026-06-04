@@ -122,6 +122,42 @@ Recommended Action: Inspect cooling systems and reduce operational load.
 
 The application uses Hugging Face Transformers to perform zero-shot classification on free-form incident text.
 
+### System Architecture
+
+The application follows a linear incident-processing pipeline from raw text input to decision support output:
+
+```text
+Manufacturing Incident Report
+                │
+                ▼
+      Text Preprocessing
+                │
+                ▼
+     Transformer Pipeline
+                │
+                ▼
+   Zero-Shot Classification
+                │
+                ▼
+     Severity Assessment
+                │
+                ▼
+ Engineering Recommendation
+                │
+                ▼
+     Decision Support Output
+```
+
+This architecture shows the end-to-end flow:
+
+- **Manufacturing Incident Report**: raw issue description entered by the user
+- **Text Preprocessing**: normalizes input and prepares it for inference
+- **Transformer Pipeline**: loads the `facebook/bart-large-mnli` model and performs classification
+- **Zero-Shot Classification**: maps the incident to predefined categories
+- **Severity Assessment**: assigns risk levels based on category
+- **Engineering Recommendation**: selects a relevant response action
+- **Decision Support Output**: displays the final report for the user
+
 ### Workflow
 
 1. The user enters a manufacturing incident description.
